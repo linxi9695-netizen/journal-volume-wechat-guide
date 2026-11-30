@@ -1,0 +1,8 @@
+interface:
+  display_name: "期刊卷期公众号导读"
+  short_description: "把期刊卷期论文整理成可粘贴公众号文章"
+  brand_color: "#1763A1"
+  default_prompt: "使用 $journal-volume-wechat-guide 整理某期刊最新正式卷期，每 10 篇生成一份带封面和可复制 HTML 的公众号导读。"
+
+policy:
+  allow_implicit_invocation: true
