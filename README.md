@@ -15,7 +15,24 @@
 
 ## 使用方式
 
-在 Codex 中安装这个 Skill 后，可以这样请求：
+### 下载与安装
+
+打开 [GitHub 仓库](https://github.com/linxi9695-netizen/journal-volume-wechat-guide)，点击 **Code → Download ZIP**，解压后保留整个目录。确认目录内直接有 `SKILL.md`，并且 `references/workflow.md` 仍在原位。下载后的文件夹名称可以改为 `journal-volume-wechat-guide`。
+
+**Antigravity 全局安装（Windows PowerShell）：**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+git clone https://github.com/linxi9695-netizen/journal-volume-wechat-guide.git "$env:USERPROFILE\.gemini\config\skills\journal-volume-wechat-guide"
+```
+
+没有 Git 时，把下载并解压的文件夹放在 `%USERPROFILE%\.gemini\config\skills\journal-volume-wechat-guide`，使 `SKILL.md` 位于该文件夹根目录。只想在一个项目中使用，可放在该项目的 `.agents\skills\journal-volume-wechat-guide`。在 Antigravity 中打开新对话，输入 `/journal-volume-wechat-guide`，或直接用下面的自然语言请求；独立 IDE 也可在代理侧栏的 **Customizations** 查看已识别的 Skill。
+
+在 Codex 中，也可将整个文件夹放入自己的 Skills 目录，或让 Codex 从上述 GitHub 仓库安装。
+
+### 调用示例
+
+在 Codex 或 Antigravity 中安装后，可以这样请求：
 
 ```text
 使用 $journal-volume-wechat-guide 整理 Acta Geotechnica 最新正式期次，每次10篇，生成可复制到公众号的 HTML。
