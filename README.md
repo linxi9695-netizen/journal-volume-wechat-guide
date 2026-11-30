@@ -32,7 +32,13 @@ git clone https://github.com/linxi9695-netizen/journal-volume-wechat-guide.git "
 
 ### 调用示例
 
-在 Codex 或 Antigravity 中安装后，可以这样请求：
+在 Antigravity 中输入：
+
+```text
+/journal-volume-wechat-guide 整理 Acta Geotechnica 最新正式期次，每次10篇，生成可复制到公众号的 HTML。
+```
+
+在 Codex 中输入：
 
 ```text
 使用 $journal-volume-wechat-guide 整理 Acta Geotechnica 最新正式期次，每次10篇，生成可复制到公众号的 HTML。
