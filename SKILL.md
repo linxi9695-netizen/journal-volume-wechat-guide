@@ -1,43 +1,36 @@
 ---
 name: journal-volume-wechat-guide
-description: Create date-stamped, copy-ready WeChat public account articles from the latest publisher issue of a journal, with Volume/Issue labels, batched paper guides, a typographic cover, and self-contained HTML. Use when a user asks to整理期刊每卷每期论文题目、做公众号论文导读、或把大一期刊拆成多篇发布。
+description: 根据出版社正式卷期目录和论文公开摘要，制作可复制到微信公众号的论文导读，包含分辑标题、纯排版封面和单文件 HTML。适用于按 Volume/Issue 整理期刊论文、每辑分篇发布、制作公众号草稿材料。
 metadata:
-  short-description: 把期刊卷期论文整理成可粘贴公众号文章
+  short-description: 按期刊卷期制作公众号论文导读
 ---
 
-# Journal Volume WeChat Guide
+# 期刊卷期公众号导读
 
-Create a review article for a formal journal issue that a user can paste into the WeChat public account editor.
+根据出版社正式卷期目录，制作可自行复制到微信公众号编辑器的论文导读。整理新期次前，阅读[完整流程](references/workflow.md)。
 
-Read [references/workflow.md](references/workflow.md) before doing a new issue. It contains the source-checking and output rules that are easy to miss.
+## 默认交付
 
-## Required outcome
+在用户指定目录生成：一份可离线打开的完整 HTML，一张独立的 PNG 封面，以及简短交付说明。HTML 正文含标题、封面、目录和逐篇导读；交付说明写明核对日期、正式卷期、论文序号范围和来源链接。
 
-Produce these user-facing files in the requested output directory:
+正文样式尽量写在元素的 `style` 属性中。封面以 `data:image/png;base64,...` 嵌入 HTML，复制工具栏位于正文之外。提供“复制标题”“复制完整正文”“下载封面图”。公众号编辑器可能清理粘贴内容中的图片和样式，因此保留独立 PNG 供封面位上传。
 
-- A self-contained HTML article with the title, cover, table of contents, and paper guides.
-- A separate PNG cover for the WeChat cover slot.
-- A short handoff that states the checked date, publisher issue, batch range, and source page.
+## 选文与分辑
 
-The HTML must work when opened locally. Put styles inline in article elements, embed the cover image as a `data:image/png;base64,...` URL, and keep the copy controls outside the copied article. Include buttons for copying the title and the complete article body when a browser is available.
+- 默认从出版社最新、已经正式编入 Volume 和 Issue 的期次开始。`Online First` 和 `Latest Articles` 不作为正式期次。
+- 按出版社目录顺序选文，默认每辑 10 篇。第（1）辑选第 1—10 篇，第（2）辑选第 11—20 篇，依此类推；不足 10 篇的末辑按实际篇数处理。
+- 标题和封面写 `Volume X, Issue Y (1)`、`Volume X, Issue Y (2)` 等分辑标识，并写整理日期。标题和封面只写“论文导读”，无需“前10篇”；具体论文序号范围放在正文引言中。
+- 期次月份、论文线上发表日期、整理日期分别标明，不混用。
+- 逐篇核对英文题目、中文译题、作者、页码、线上发表日期、DOI 和公开摘要。每篇写研究主题、研究方法、关键创新点、核心结论、实验／案例类型、学术启发六项。摘要未给出的细节不猜测。
 
-## Default publishing shape
+## 版式与来源
 
-- Use the newest formally assigned Volume and Issue shown by the publisher. Treat Online First or Latest Articles as separate from a formal issue unless the user asks for them.
-- Use the publisher's issue page as the article order. For each selected paper, read its publisher page and public abstract.
-- Split a large issue into batches of 10 papers by default. Label each article with the exact Volume, Issue, and part number, such as `Volume 59, Issue 9 (1)`.
-- Put the current整理 date in the title and cover. Keep the issue month separate from the online publication date.
-- For every paper, include the original English title, an accurate Chinese title, authors as displayed by the source, pages when assigned, online publication date, DOI, and these six short fields: 研究主题、研究方法、关键创新点、核心结论、实验／案例类型、学术启发。
-- Preserve numerical results, thresholds, sample counts, and boundary conditions from the abstract. Do not invent details that are not supported by the public source.
+- 正文使用单列、扁平排版，减少框线、卡片和自动列表缩进。封面用文字与简单几何元素制作，不使用 AI 插画。
+- 封面日期缩小到公众号正文宽度后仍须清晰。正文标题、封面与复制标题按钮使用相同的日期和卷期。
+- 概括和翻译公开摘要，不转载论文全文或长段原文。每篇附 DOI，文末附出版社卷期目录链接；“学术启发”为编辑延伸建议。
 
-## Visual and copyright defaults
+## 外部操作
 
-- Use a clean, single-column, flat layout that survives WeChat HTML sanitization. Avoid card borders, nested boxes, ordered-list indentation, and decorative figures unless the user asks for them.
-- Make the cover with typography and CSS geometry only: journal name, Volume/Issue, part range, issue month, and整理 date. Do not use AI-generated illustrations. Do not copy paper figures into the article unless the user supplies them and asks to use them.
-- Summarize and translate public abstracts. Do not reproduce full papers, paywalled text, or long passages. Link each paper to its DOI and include the publisher issue page in the source note.
+默认交付本地 HTML 和 PNG，由用户自行粘贴。仅在用户明确要求且已授权时，才使用浏览器协助操作公众号草稿。未经明确要求，不提交或发布文章。
 
-## Browser and external actions
-
-Use browser automation for visual QA, clipboard testing, or opening the WeChat editor only when the needed browser skill is available. The normal endpoint is a local HTML file for the user to copy manually. Do not log in, request credentials, submit an article, or publish externally unless the user explicitly asks for that action and the session is already authorized.
-
-If the user asks to put this Skill on GitHub, first make a GitHub-ready folder with `SKILL.md`, `agents/openai.yaml`, `references/`, and `README.md`. Push only after a concrete repository remote and usable authentication are available; never invent a repository URL.
+若分享此 Skill，保留 `SKILL.md`、`README.md`、`references/workflow.md` 和 `agents/openai.yaml` 的目录结构。GitHub 操作遵从用户当轮对自行上传或代为上传的选择。
