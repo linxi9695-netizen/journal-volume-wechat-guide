@@ -28,7 +28,14 @@ git clone https://github.com/linxi9695-netizen/journal-volume-wechat-guide.git "
 
 没有 Git 时，把下载并解压的文件夹放在 `%USERPROFILE%\.gemini\config\skills\journal-volume-wechat-guide`，使 `SKILL.md` 位于该文件夹根目录。只想在一个项目中使用，可放在该项目的 `.agents\skills\journal-volume-wechat-guide`。在 Antigravity 中打开新对话，输入 `/journal-volume-wechat-guide`，或直接用下面的自然语言请求；独立 IDE 也可在代理侧栏的 **Customizations** 查看已识别的 Skill。
 
-在 Codex 中，也可将整个文件夹放入自己的 Skills 目录，或让 Codex 从上述 GitHub 仓库安装。
+**Codex 项目内安装（在项目根目录运行 PowerShell）：**
+
+```powershell
+New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
+git clone https://github.com/linxi9695-netizen/journal-volume-wechat-guide.git .agents\skills\journal-volume-wechat-guide
+```
+
+之后在该项目中打开 Codex，输入 `使用 $journal-volume-wechat-guide ...`。Codex 会扫描项目根目录下的 `.agents/skills`；仅把仓库克隆到项目的任意普通文件夹，不会自动成为可用 Skill。若希望所有项目都能使用，可克隆到 `%USERPROFILE%\.agents\skills\journal-volume-wechat-guide`。已有克隆可在对应目录执行 `git pull` 更新。
 
 ### 调用示例
 
